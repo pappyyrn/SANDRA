@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine, Sandra? 💌❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Dancing+Script:wght@600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2d0b1e, #5e0e3a, #c2185b);
+      font-family: 'Dancing Script', cursive;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    /* Floating hearts & sparkles */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2.2rem;
+      color: #ff4d6d;
+      opacity: 0.6;
+      animation: rise linear infinite;
+      text-shadow: 0 0 12px rgba(255, 77, 109, 0.9);
+      user-select: none;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.1rem;
+      color: #ffd700;
+      opacity: 0.7;
+      animation: sparkleAnim 4s infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.6); }
+      100% { transform: translateY(-20vh) rotate(1080deg) scale(1.1); }
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 0.9; transform: scale(1.4) rotate(180deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 36px;
+      padding: 4rem 2.5rem;
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 0 40px rgba(255, 77, 109, 0.15);
+      overflow: hidden;
+    }
+
+    .emoji {
+      font-size: 8rem;
+      margin-bottom: 1.5rem;
+      animation: heartbeat 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px #ff4d6d);
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.18); }
+      60% { transform: scale(1.08); }
+    }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.2rem;
+      color: #ff99ac;
+      margin: 0 0 2.5rem;
+      text-shadow: 0 6px 25px rgba(0,0,0,0.6), 0 0 30px rgba(255, 105, 180, 0.4);
+      letter-spacing: 3px;
+    }
+
+    .subtext {
+      font-family: 'Parisienne', cursive;
+      font-size: 2.1rem;
+      color: #ffd1dc;
+      margin-bottom: 3rem;
+      opacity: 0.95;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 6rem;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 90px;
+    }
+
+    button {
+      padding: 1.3rem 4.5rem;
+      border: none;
+      border-radius: 999px;
+      font-size: 1.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.45s ease;
+      font-family: 'Parisienne', cursive;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff3366, #ff6699, #ff99cc);
+      color: white;
+      background-size: 200% 200%;
+      animation: gradientFlow 6s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #yes:hover {
+      transform: translateY(-8px) scale(1.12);
+      box-shadow: 0 25px 60px rgba(255, 51, 102, 0.6);
+    }
+
+    #no {
+      background: rgba(180, 180, 180, 0.35);
+      color: #eee;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    #no:hover {
+      background: rgba(150, 150, 150, 0.5);
+      transform: scale(0.95);
+    }
+
+    /* Celebration */
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #4b001a, #8e003b, #c2185b);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .celebration.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .celebration h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 9rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      animation: glowPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+      to   { text-shadow: 0 15px 70px rgba(255, 255, 255, 0.7), 0 0 50px #ff4d6d; }
+    }
+
+    .celebration p {
+      font-size: 3.5rem;
+      margin: 1rem 0 2.5rem;
+      font-family: 'Dancing Script', cursive;
+      max-width: 90%;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    video {
+      max-width: 92%;
+      max-height: 50vh;
+      border-radius: 28px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+      margin: 1.5rem 0;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .love-note {
+      font-size: 3rem;
+      margin-top: 2rem;
+      font-family: 'Parisienne', cursive;
+      color: #ffd1dc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts"></div>
+
+  <div class="card">
+    <div class="emoji">💖🌹</div>
+    <h2>Sandra...</h2>
+    <p class="subtext">Would you be my Valentine? 💕</p>
+
+    <div class="buttons">
+      <button id="no">No 😔</button>
+      <button id="yes">Yes! ❤️</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebrate">
+    <h1>YAYYY SANDRA!!! 🎀💞</h1>
+    <p>You're my Valentine now — the most beautiful one in the world! 🥰🌹</p>
+    <video autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser doesn't support video.
+    </video>
+    <p class="love-note">I can't wait to make every moment magical with you... forever 💋❤️</p>
+  </div>
+
+  <script>
+    // Create floating hearts + sparkles
+    function createFloaters() {
+      const container = document.querySelector('.floating-hearts');
+      const hearts = ['❤️', '💖', '💕', '💗', '🩷', '💘'];
+      const sparkles = ['✨', '💫', '🌟'];
+
+      // Hearts
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (10 + Math.random() * 18) + 's';
+        heart.style.animationDelay = Math.random() * 8 + 's';
+        heart.style.opacity = 0.4 + Math.random() * 0.5;
+        container.appendChild(heart);
+      }
+
+      // Sparkles
+      for (let i = 0; i < 15; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        sp.style.left = Math.random() * 100 + 'vw';
+        sp.style.top = Math.random() * 100 + 'vh';
+        sp.style.animationDelay = Math.random() * 6 + 's';
+        container.appendChild(sp);
+      }
+    }
+
+    createFloaters();
+
+    // Button logic
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    let yesScale = 1;
+
+    noBtn.addEventListener("mouseover", (e) => {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 80;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 80;
+
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = newX + "px";
+      noBtn.style.top  = newY + "px";
+      noBtn.style.transition = "all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
+
+      yesScale = Math.min(yesScale + 0.18, 2.5);
+      yesBtn.style.transform = `scale(${yesScale})`;
+      yesBtn.style.transition = "transform 0.6s ease-out";
+    });
+
+    // Also allow click on no (some people try to chase it)
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      // Just move farther on click too
+      noBtn.dispatchEvent(new Event('mouseover'));
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector('.card').style.display = "none";
+      document.getElementById("celebrate").classList.add("show");
+    });
+  </script>
+</body>
+</html>
